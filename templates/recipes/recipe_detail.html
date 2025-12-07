@@ -1,0 +1,6 @@
+<h1>{{ recipe.name }}</h1>
+<p><strong>Ingredients:</strong> {{ recipe.ingredients }}</p>
+<p><strong>Instructions:</strong> {{ recipe.instructions }}</p>
+<a href="{% url 'recipe_update' recipe.pk %}">Edit</a>
+<a href="{% url 'recipe_delete' recipe.pk %}">Delete</a>
+<a href="{% url 'recipe_list' %}">Back to list</a>

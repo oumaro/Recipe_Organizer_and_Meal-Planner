@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Welcome Home{% endblock title %}
+
+{% block content %}
+    <h2>Welcome to My Kitchen Helper!</h2>
+    <p>Your simple solution for organizing recipes and planning your meals.</p>
+
+    {% if user.is_authenticated %}
+        <p>You are logged in as **{{ user.username }}**.</p>
+        <p>Start by visiting your <a href="{% url 'recipe_list' %}">**My Recipes**</a> page or the <a href="{% url 'planner:planner_view' %}">**Meal Planner**</a>.</p>
+        <a href="{% url 'logout' %}">Log Out</a>
+    {% else %}
+        <p>Please <a href="{% url 'login' %}">**Log In**</a> or <a href="{% url 'signup' %}">**Sign Up**</a> to start organizing your kitchen!</p>
+    {% endif %}
+
+{% endblock content %}

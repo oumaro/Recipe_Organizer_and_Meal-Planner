@@ -1,0 +1,9 @@
+<h1>Recipes</h1>
+<ul>
+  {% for recipe in recipes %}
+    <li><a href="{% url 'recipe_detail' recipe.pk %}">{{ recipe.name }}</a></li>
+  {% empty %}
+    <li>No recipes yet.</li>
+  {% endfor %}
+</ul>
+<a href="{% url 'recipe_create' %}">Add Recipe</a>

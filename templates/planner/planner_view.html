@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}Weekly Meal Planner{% endblock title %}
+
+{% block content %}
+    <h2>📅 Weekly Meal Planner</h2>
+    <p>Use the form below to assign a recipe to a specific day and meal, or click "Remove" next to an existing entry.</p>
+
+    <div style="border: 1px solid #ddd; padding: 15px; margin-bottom: 20px;">
+        <h3>Assign a New Meal</h3>
+        <form method="post" action="{% url 'planner:mealplan_create' %}">
+            {% csrf_token %}
+            {{ mealplan_form.as_p }}
+            <button type="submit">Add to Plan</button>
+        </form>
+    </div>
+    
+    <table border="1" cellpadding="10" style="width: 100%; text-align: center;">
+        <thead>
+            <tr>
+                <th>Meal Slot</th>
+                {% for meal_code, meal_name in meal_types %}
+                    <th>{{ meal_name }}</th>
+                {% endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for day_code, day_name in days_of_week %}
+                <tr>
+                    <td style="font-weight: bold;">{{ day_name }}</td>
+                    {% for meal_code, meal_name in meal_types %}
+                        <td>
+                            {% with plan=weekly_plan|get_item:day_code|get_item:meal_code %}
+                                {% if plan %}
+                                    <p>
+                                        <a href="{% url 'recipe_detail' pk=plan.recipe.pk %}">
+                                            **{{ plan.recipe.name }}**
+                                        </a>
+                                    </p>
+                                    <a href="{% url 'planner:mealplan_delete' pk=plan.pk %}" 
+                                       onclick="return confirm('Are you sure you want to remove {{ plan.recipe.name }} from {{ day_name }} {{ meal_name }}?');"
+                                       style="color: red; font-size: 0.8em;">Remove</a>
+                                {% else %}
+                                    - Empty -
+                                {% endif %}
+                            {% endwith %}
+                        </td>
+                    {% endfor %}
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+{% endblock content %}
+
+{% load custom_tags %}
